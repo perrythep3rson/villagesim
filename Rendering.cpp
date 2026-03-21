@@ -2,7 +2,7 @@
 #include "Config.hpp"
 #include "UI.hpp"
 #include "Resources.hpp"
-#include <iostream>
+#include "Coordinates.hpp"
 
 
 SDL_Texture* renderTextTexture(SDL_Renderer* renderer, TTF_Font* font,
@@ -41,8 +41,8 @@ void drawGrid(SDL_Renderer* renderer) {
     for (int x = 0; x < GRID_W; x++)
         for (int y = 0; y < GRID_H; y++) {
             SDL_FRect r{
-                float(x * TILE_SIZE),
-                float(y * TILE_SIZE),
+                float(x * TILE_SIZE + UI_BUFFER_HALF),
+                float(y * TILE_SIZE + UI_BUFFER_HALF),
                 float(TILE_SIZE),
                 float(TILE_SIZE)
             };
@@ -56,9 +56,11 @@ void drawBuilding(SDL_Renderer* renderer, TTF_Font* font,
 {
     auto& info = buildingData[b.type];
 
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
     SDL_FRect r{
-        float(b.x * TILE_SIZE),
-        float(b.y * TILE_SIZE),
+        ttp.x,
+        ttp.y,
         float(info.w * TILE_SIZE),
         float(info.h * TILE_SIZE)
     };
@@ -90,8 +92,10 @@ void drawBuilding(SDL_Renderer* renderer, TTF_Font* font,
 void drawBuildingLevel(SDL_Renderer* renderer, TTF_Font* font,
                        const Building& b)
 {
-    float x = b.x * TILE_SIZE + 4;
-    float y = b.y * TILE_SIZE + 4;
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
+    float x = ttp.x + 4;
+    float y = ttp.y + 4;
 
     drawText(renderer, font,
              "Lv" + std::to_string(b.level),
@@ -104,9 +108,10 @@ void drawWorkerUI(SDL_Renderer* renderer, TTF_Font* font,
                   const Building& b)
 {
     auto& info = buildingData[b.type];
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
 
-    float x = b.x * TILE_SIZE;
-    float y = b.y * TILE_SIZE + info.h * TILE_SIZE + 2;
+    float x = ttp.x;
+    float y = ttp.y + info.h * TILE_SIZE + 2;
 
     std::string w =
         "Workers: " + std::to_string(b.workers) +
@@ -118,8 +123,11 @@ void drawWorkerUI(SDL_Renderer* renderer, TTF_Font* font,
 void drawUpgradeButton(SDL_Renderer* renderer, TTF_Font* font,
                        const Building& b, float mouseRX, float mouseRY)
 {
-    float bx = b.x * TILE_SIZE;
-    float by = b.y * TILE_SIZE;
+
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
+    float bx = ttp.x;
+    float by = ttp.y;
 
     UIRect btn = getUpgradeButtonRect(bx, by);
 
@@ -136,10 +144,9 @@ void drawUpgradeButton(SDL_Renderer* renderer, TTF_Font* font,
 void drawUpgradeTooltip(SDL_Renderer* renderer, TTF_Font* font,
                         const Building& b, float mouseRX, float mouseRY)
 {
-    float bx = b.x * TILE_SIZE;
-    float by = b.y * TILE_SIZE;
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
 
-    UIRect btn = getUpgradeButtonRect(bx, by);
+    UIRect btn = getUpgradeButtonRect(ttp.x, ttp.y);
 
     UpgradeCost cost = getUpgradeCost(b.type, b.level + 1);
 
@@ -170,7 +177,7 @@ void drawUIBar(SDL_Renderer* renderer, TTF_Font* font,
     SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);
     SDL_FRect bar{
         0.0f,
-        GRID_H * (float)TILE_SIZE,
+        GRID_H * (float)TILE_SIZE + UI_BUFFER,
         GRID_W * (float)TILE_SIZE,
         (float)UI_BAR_HEIGHT
     };

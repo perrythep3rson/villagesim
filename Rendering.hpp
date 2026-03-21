@@ -5,6 +5,7 @@
 #include "Building.hpp"
 #include "Resources.hpp"
 #include "UI.hpp"
+#include "Coordinates.hpp"
 
 
 void drawText(SDL_Renderer* renderer, TTF_Font* font,

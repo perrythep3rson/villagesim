@@ -54,3 +54,6 @@ int productionAmount(const Building& b);
 void applyHouseBonus(Building& b, Resources& r);
 void applyPlacementBonus(BuildingType t, Resources& r);
 
+int getBuildingX(int gx);
+int getBuildingY(int gy);
+

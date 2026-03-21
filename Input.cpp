@@ -1,6 +1,6 @@
 #include "Input.hpp"
 #include "Config.hpp"
-
+#include "Coordinates.hpp"
 
 void getScaledMousePosition(SDL_Window* window, SDL_Renderer* renderer,
                             float& outX, float& outY)
@@ -26,8 +26,10 @@ bool isClickingBuilding(const Building& b, float mx, float my)
 {
     auto& info = buildingData[b.type];
 
-    float bx = b.x * TILE_SIZE;
-    float by = b.y * TILE_SIZE;
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
+    float bx = ttp.x;
+    float by = ttp.y;
     float bw = info.w * TILE_SIZE;
     float bh = info.h * TILE_SIZE;
 
@@ -40,8 +42,10 @@ bool isClickingBuilding(const Building& b, float mx, float my)
 
 bool isClickingUpgradeButton(const Building& b, float mx, float my)
 {
-    float bx = b.x * TILE_SIZE;
-    float by = b.y * TILE_SIZE;
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
+    float bx = ttp.x;
+    float by = ttp.y;
 
     UIRect btn = getUpgradeButtonRect(bx, by);
     return uiHit(btn, mx, my);
@@ -52,8 +56,11 @@ bool isClickingWorkerArea(const Building& b, float mx, float my)
 {
     auto& info = buildingData[b.type];
 
-    float bx = b.x * TILE_SIZE;
-    float by = b.y * TILE_SIZE;
+    SDL_FPoint ttp = tileToPixel(b.x, b.y);
+
+    float bx = ttp.x;
+    float by = ttp.y;
+
     float bw = info.w * TILE_SIZE;
     float bh = info.h * TILE_SIZE;
 

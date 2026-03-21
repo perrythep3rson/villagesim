@@ -45,6 +45,11 @@ void applyPlacementBonus(BuildingType t, Resources& r)
 bool canPlace(BuildingType t, int gx, int gy, const std::vector<Building>& buildings) {
     auto& info = buildingData[t];
 
+    if(gx < 0 || gy < 0)
+    {
+        return false;
+    }
+
     //not in bounds of game screen
     if (gx + info.w > GRID_W || gy + info.h > GRID_H)
         return false;

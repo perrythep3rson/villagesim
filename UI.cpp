@@ -3,7 +3,7 @@
 UIRect getBuildingSelectRect(int index) {
     return {
         (float)(index * 100),
-        (float)(GRID_H * TILE_SIZE),
+        (float)(GRID_H * TILE_SIZE) + UI_BUFFER,
         100.0f,
         80.0f
     };

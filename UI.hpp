@@ -18,3 +18,5 @@ bool uiHit(const UIRect& r, float mx, float my);
 int getSelectedBuildingFromUI(float mx, float my);
 bool isHoveringUpgradeButton(const Building& b, float mx, float my);
 bool isHoveringWorkerArea(const Building& b, float mx, float my);
+
+

@@ -24,6 +24,8 @@ add_executable(VillageManagement
     Input.cpp
     Game.hpp
     Game.cpp
+    Coordinates.hpp
+    Coordinates.cpp
 )
 
 # Add include paths from pkg-config
