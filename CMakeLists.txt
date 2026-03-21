@@ -10,22 +10,22 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(SDL3_TTF REQUIRED sdl3-ttf)
 
 add_executable(VillageManagement
-    main.cpp
-    Config.hpp
-    Building.hpp
-    Building.cpp
-    Resources.hpp
-    Resources.cpp
-    UI.hpp
-    UI.cpp
-    Rendering.hpp
-    Rendering.cpp
-    Input.hpp
-    Input.cpp
-    Game.hpp
-    Game.cpp
-    Coordinates.hpp
-    Coordinates.cpp
+    src/main.cpp
+    src/Config.hpp
+    src/Building.hpp
+    src/Building.cpp
+    src/Resources.hpp
+    src/Resources.cpp
+    src/UI.hpp
+    src/UI.cpp
+    src/Rendering.hpp
+    src/Rendering.cpp
+    src/Input.hpp
+    src/Input.cpp
+    src/Game.hpp
+    src/Game.cpp
+    src/Coordinates.hpp
+    src/Coordinates.cpp
 )
 
 # Add include paths from pkg-config
